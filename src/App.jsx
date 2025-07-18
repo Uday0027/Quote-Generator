@@ -16,6 +16,21 @@ import {
 import quotesData from "./quotes.json";
 import "./App.css";
 
+const colors = [
+  "#FFB6C1", "#ADD8E6", "#90EE90", "#FFA07A", "#D8BFD8",
+  "#F0E68C", "#E6E6FA", "#FFD700", "#98FB98", "#87CEEB",
+  "#1e1e1e", "#333333", "#ffefd5", "#00bcd4", "#ffccbc"
+];
+
+function getContrastColor(hex) {
+  const color = hex.replace("#", "");
+  const r = parseInt(color.substring(0, 2), 16);
+  const g = parseInt(color.substring(2, 4), 16);
+  const b = parseInt(color.substring(4, 6), 16);
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness > 125 ? "#000000" : "#ffffff";
+}
+
 function App() {
   const [quote, setQuote] = useState({ text: "", author: "" });
   const [history, setHistory] = useState([]);
@@ -27,13 +42,20 @@ function App() {
   const [text, setText] = useState("");
   const [author, setAuthor] = useState("");
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [bgColor, setBgColor] = useState("#ffd8a9");
+  const [textColor, setTextColor] = useState("#000000");
 
   const allQuotes = [...quotesData, ...userQuotes];
 
   const getRandomQuote = () => {
     const random = allQuotes[Math.floor(Math.random() * allQuotes.length)];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    const contrastColor = getContrastColor(randomColor);
+
     setQuote(random);
     setHistory((prev) => [random, ...prev]);
+    setBgColor(randomColor);
+    setTextColor(contrastColor);
   };
 
   const tweet = () => {
@@ -90,7 +112,14 @@ function App() {
   }, []);
 
   return (
-    <div className={`app ${isDarkMode ? "dark" : ""}`}>
+    <div
+      className={`app ${isDarkMode ? "dark" : ""}`}
+      style={{
+        backgroundColor: bgColor,
+        color: textColor,
+        transition: "background-color 0.5s ease, color 0.5s ease",
+      }}
+    >
       <div className="quote-box">
         <FaQuoteLeft size={32} className="icon" />
         <p className="quote">"{quote.text}"</p>
@@ -105,7 +134,9 @@ function App() {
           <button onClick={toggleFavorite}><FaStar /> Favorite</button>
           <button onClick={() => setShowHistory(!showHistory)}><FaHistory /> History</button>
           <button onClick={() => setShowSearch(!showSearch)}><FaSearch /> Search</button>
-          <button onClick={() => setIsDarkMode(!isDarkMode)}>{isDarkMode ? <FaSun /> : <FaMoon />} Mode</button>
+          <button onClick={() => setIsDarkMode(!isDarkMode)}>
+            {isDarkMode ? <FaSun /> : <FaMoon />} Mode
+          </button>
         </div>
 
         <div className="add-quote">

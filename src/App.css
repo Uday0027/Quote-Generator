@@ -16,13 +16,13 @@ body {
 .app {
   max-width: 700px;
   width: 100%;
-  background-color: #ffd8a9;
   padding: 2rem;
   border-radius: 20px;
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
   text-align: center;
   margin: 2rem auto;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  color: inherit;
 }
 
 /* === Quote Icon === */
@@ -36,18 +36,18 @@ body {
 .quote-text {
   font-size: 1.5rem;
   font-style: italic;
-  color: #222;
   margin-bottom: 1.5rem;
   padding: 0 1rem;
+  color: inherit;
 }
 
 /* === Quote Author === */
 .quote-author {
   font-size: 1rem;
   font-weight: bold;
-  color: #333;
   text-align: right;
   margin-bottom: 2rem;
+  color: inherit;
 }
 
 /* === Buttons === */
